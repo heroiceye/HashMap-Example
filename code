@@ -1,0 +1,41 @@
+import java.util.HashMap;
+import java.util.Scanner;
+
+
+public class Main
+{
+	public static void main(String[] args) {
+		System.out.println("Hello World");
+		
+		Scanner scanner = new Scanner(System.in);
+		HashMap<String, Integer> fruitInventory = new HashMap<>();
+		
+		while (true) {
+		    System.out.print("Enter a Fruit Name! or 'exit' to stop: ");
+		    String fruit = scanner.nextLine().toLowerCase();
+		    
+		    if (fruit.equals("exit")) {
+		        break;
+		    }
+		    
+		    if (fruitInventory.containsKey(fruit)) {
+		        
+		        
+		        fruitInventory.put(fruit, fruitInventory.get(fruit) + 1);
+		        
+		    } else {
+		        
+		        fruitInventory.put(fruit, 1);
+		    }
+		}
+		
+		System.out.println("\n📦 Fruit Inventory:");
+		
+		for (String fruit : fruitInventory.keySet()) {
+		    System.out.println(fruit + ": " + fruitInventory.get(fruit));
+		}
+		
+		scanner.close();
+		
+	}
+}
